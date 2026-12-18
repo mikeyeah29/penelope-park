@@ -17,6 +17,30 @@ def check_zip():
             if name!='shot.json':assert z.read(name)==(Path('roku')/name).read_bytes()
     print('Reproducible ZIP',before.hex())
 
+def check_canopy():
+    # A soft horizontal split makes the same trees move at both speeds.
+    # Track opaque crowns and their lower branches in bank coordinates,
+    # plus original distant forest landmarks in ridge coordinates.
+    bank=np.concatenate([np.asarray(imgs[f'bank{i}']) for i in (0,1)],axis=1)
+    mask=bank[:,:,3]
+    assert np.median(((mask>10)&(mask<245)).sum(axis=0))<10
+    assert mask[:150-shot['bankY']].max()==0
+    crowns=[(249,170),(588,180),(802,165),(864,165),(1434,165),
+            (1530,200),(1840,195),(1911,195),(2124,175)]
+    points=[(x,y) for x,top in crowns for y in (top,230)]
+    for x,y in points:
+        assert bank[y-shot['bankY'],x,3]==255,(x,y)
+    for n in range(750):
+        frame=draw(n)
+        dx=rnd(camera(n))
+        for x,y in points:
+            if 0<=x-dx<frame.width:
+                assert frame.getpixel((x-dx,y))==tuple(bank[y-shot['bankY'],x,:3]),(n,x,y)
+        far=rnd(camera(n)*shot['farRate'])
+        for x,y in [(360,78),(752,110),(1120,145)]:
+            assert frame.getpixel((x-far,y))==imgs['ridge'].getpixel((x,y))[:3],(n,x,y)
+    print('Checked near crowns and lower branches plus far woodland over 750 frames.')
+
 def check_frames():
     assert shot['duration']==25000 and shot['fps']==15
     assert draw(750).tobytes()==draw(0).tobytes()
@@ -60,3 +84,4 @@ def check_frames():
 if __name__=='__main__':
     check_zip()
     check_frames()
+    check_canopy()

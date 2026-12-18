@@ -29,7 +29,7 @@ Read the repository instructions and inspect the existing project and all availa
 ## M2 · Prove the camera on Roku
 
 - [x] Build a minimal standalone BrightScript package. Use `screensaver_title` in the manifest and `RunScreenSaver()` in source. Omit the channel title and Main entry point. Roku screensavers cannot play video. Use the native 2D drawing API with double-buffered roScreen, roBitmap and roRegion. 
-- [ ] Confirm launch and rendering on hardware early.
+- [ ] Confirm launch and rendering on hardware during the final device pass.
 - [x] Add a reproducible build command that validates asset paths and creates a ZIP with manifest and source at its root. Exclude references, Blender projects, previews and development tools. Include sideload and preview instructions.
 - [x] Implement a 25-second left-to-right test pan across the original crop range. Use elapsed time, keep fractional positions internally and round consistently at draw time. For the pilot, restart the shot explicitly in test mode. M6 replaces this with the seamless route.
 - [x] Add separate distant hills and foreground foliage where clean layers exist. Start with hills moving at 0.2×, the bank at 1× and foreground foliage at 1.3×. Extend layers beyond the frame. Keep the dinosaurs, shadows and pond attached to the same ground coordinates.
@@ -60,27 +60,28 @@ Use the following timings to storyboard a first three-minute circuit. Adjust for
 | 115–150 s | Woodland clearing | A different silhouette appears between trunks, then disappears behind foliage. |
 | 150–180 s | Ferns and returning shoreline | The pond reappears through greenery and the opening view returns. |
 
-- [ ] Extend the panorama in overlapping sections using shared landmarks, a consistent horizon, lighting and colour grade. Inspect both edges of every join at full size. Preserve stretches of open grass.
-- [ ] Separate only layers that benefit from depth. Restore hidden areas behind moving foliage. Paint foreground masks for grass, banks and tree trunks. Define walk paths, water contact points and reachable branches in world coordinates.
-- [ ] Divide artwork into device-sized tiles. Load visible tiles and upcoming neighbours, release distant tiles and test a complete pass. Keep each roBitmap within 2048 × 2048. Estimate decoded bytes as width × height × 4 per bitmap and measure actual behaviour.
-- [ ] Set each layer's repeat distance so the camera travels a whole number of that layer's repeats per circuit, or wrap layers independently with seamless edges. Test the final-to-first transition at normal and accelerated speed.
+- [x] Extend the panorama in overlapping sections using shared landmarks, a consistent horizon, lighting and colour grade. Inspect both edges of every join at full size. Preserve stretches of open grass.
+- [x] Separate only layers that benefit from depth. Restore hidden areas behind moving foliage. Paint foreground masks for grass, banks and tree trunks. Define walk paths, water contact points and reachable branches in world coordinates.
+- [x] Divide artwork into device-sized tiles. Load visible tiles and upcoming neighbours, release distant tiles and test a complete pass. Keep each roBitmap within 2048 × 2048. Estimate decoded bytes as width × height × 4 per bitmap and measure desktop behaviour.
+- [ ] Confirm device memory and decode stalls on the physical Roku in the final hardware pass.
+- [x] Set each layer's repeat distance so the camera travels a whole number of that layer's repeats per circuit, or wrap layers independently with seamless edges. Test the final-to-first transition at normal and accelerated speed.
 
 **Pass when** the entire route works without animals, visible seams, jumping layers or uncovered edges.
 
 ## M5 · Complete all five dinosaurs
 
-- [ ] Assign each reference a role based on its anatomy and the approved cast table. Reuse the pilot as one of the five. Include pond drinking, walking and tree browsing where anatomically appropriate. Give every design a recognisable idle pose and at least one characteristic action.
-- [ ] Produce and review the remaining four individually. Match each to its reference in a side-by-side still, then inspect the motion at normal speed. Keep the same light direction across species.
-- [ ] For walkers, measure stride length and match movement across the ground to planted foot positions. For browsers, line up the mouth with a reachable branch and trigger leaf movement at contact. For large animals, let the weight shift before the next step.
-- [ ] Store animation names, frame durations, anchors, contact events and legal transitions in data. Share sheets between instances. Give each individual its own state and varied pause durations. Use a fixed random seed for repeatable tests.
-- [ ] Check animals against foreground masks, especially feet, tails and necks. Keep walkers on dry ground, avoid intersecting bodies and preserve consistent scale with distance.
+- [x] Assign each reference a role based on its anatomy and the approved cast table. Reuse the pilot as one of the five. Include pond drinking, walking and tree browsing where anatomically appropriate. Give every design a recognisable idle pose and at least one characteristic action.
+- [x] Produce and review the remaining four individually. Match each to its reference in a side-by-side still, then inspect the motion at normal speed. Keep the same light direction across species.
+- [x] For walkers, measure stride length and match movement across the ground to planted foot positions. For browsers, line up the mouth with a reachable branch and trigger leaf movement at contact. For large animals, let the weight shift before the next step.
+- [x] Store animation names, frame durations, anchors, contact events and legal transitions in data. Share sheets between instances. Give each individual its own state and varied pause durations. Use a fixed random seed for repeatable tests.
+- [x] Check animals against foreground masks, especially feet, tails and necks. Keep walkers on dry ground, avoid intersecting bodies and preserve consistent scale with distance.
 
 **Pass when** all five designs are recognisable in motion, all three requested behaviours appear and a second circuit has different timing.
 
 ## M6 · Finish the illusion and the loop
 
 - [ ] Add restrained, local animation to water glints, ripples, fern tips and feeding branches. Keep most of the scene still. Compare with effects switched off.
-- [ ] Wrap the camera without resetting animal states. Draw objects near the seam in the correct wrapped position and avoid duplicate spawns. Preload the opening tiles before the final turn.
+- [x] Wrap the camera without resetting animal states. Draw objects near the seam in the correct wrapped position and avoid duplicate spawns. Preload the opening tiles before the final turn.
 - [ ] Capture the last ten seconds followed by the first ten seconds. Check frame by frame for position jumps, changing exposure, missing sprites and shadow flicker. Watch two full loops at normal speed.
 - [ ] Review on the TV from typical viewing distance. Tune the speed so the viewer has time to see a complete drink or bite. Simplify any distracting movement.
 
@@ -134,6 +135,46 @@ Added standalone `RunScreenSaver()`, HD double buffering, preloaded bitmaps, reg
 - Built with `python3 tools/build.py` and `python3 tools/build.py --debug`. BrighterScript 0.73.10 parsed and validated the source. `python3 tools/verify.py` with Pillow and NumPy checked identical ZIP rebuilds, the world endpoints, all 750 viewport positions, reset, both sampled toe tips (zero measured pixel spread across all 180 poses at each size), muzzle intervals and ripple clipping. Release ZIP is 5,173,647 bytes. Estimated decoded PNGs total 19,970,424 bytes plus 7,372,800 bytes for two screen buffers, before runtime overhead. No device memory measurement yet.
 - See [README](README.md) for sideloading, development logging and reproducible art export. Blender reported sandbox warnings for its external thumbnail and extension caches. The saved project reopened with all 180 shape keys and markers, and the PNG sequence completed.
 
-### Review gate
+### M3 review gate · Superseded by the M4 go-ahead below
 
 Stop here. Assess the weight of the crouch and recovery, repeated silhouette, softened cloned patches on the bank, fixed shadow shapes and visible 25-second test reset. Device model, OS, output mode, real cadence, startup, remote dismissal and idle relaunch are unverified. Next step is Mike's visual review and a physical Roku pass. No world extension or other species animation has started.
+
+### 17 December 2026 · M2 visual review follow-up, build 00002
+
+- [x] Fix the split tree line. The original 55 px fade blended parts of the same woodland at two speeds. The new mask in `tools/canopy.py` follows the nearer crowns and the spaces between branches. Rebuilt the hidden hillside from local samples and extended the opaque ridge backing to 272 px. The camera, 0.2× / 1× / 1.3× rates, dinosaur tracks and shot duration are unchanged.
+- [x] Rebuilt the [25-second pan](review/pond.mp4), stills and both Roku ZIPs. The [10-second comparison](review/treeline-comparison.mp4) shows the previous build above the revision at the same time in the shot. Labels appear only in that comparison. The new release is 4,937,158 bytes with an estimated 20,646,008 decoded bitmap bytes before screen buffers.
+- [x] Ran `tools/verify.py` against the packaged assets. It checks nine pairs of crown and lower-branch samples whenever visible and three distant landmarks through all 750 frames. The camera coverage, stable feet, water clipping, reset and repeatable build checks passed. FFmpeg decoded both review clips. Inspected representative frames across the full route. The reconstructed ridge is an approximation of obscured foliage. Physical Roku checks and the visual approval gate remain open.
+
+### M4 · Started 17 December 2026
+
+Mike approved starting the continuous landscape and deferred physical Roku tests until the end of the project. Keep those boxes open. Preserve the 0.3 pilot and use an animal-free 0.4 build to inspect the landscape. The design calls for 6,480 ground pixels in 180 seconds, constant speed of 36 px/s. Keep the approved 0.2× distant and 1.3× foreground rates. New meadow, grove, returning shore and understory assets were generated from text with built-in ImageGen. The supplied references stayed local.
+
+### 18 December 2026 · M4 landscape review ready
+
+- **Route** · [Three-minute preview](review/circuit.mp4), [10× pan](review/circuit-fast.mp4), [last ten seconds into first ten](review/shoreline-loop.mp4) and [six views](review/landscape.jpg). No actors are drawn in this build. Retained the 0.3 study and its complete animation separately.
+- **Art** · The pond continues through the origin, with the actual transition into the existing pond artwork inside the opening view. Matched turf height and used irregular paths through foliage to join three new overlapping views. Added rooted foreground trees at the grove and clearing. Replaced a cut crown, softened the grass transitions and eliminated a hole found when keying the meadow. The underlying tree and grass samples are baked in world coordinates. Inspect the changing shade under the large tree at about 127 s and the shift in water glints on the return. Lighting and concealed areas are artistic reconstructions.
+- **Depth** · The 1,296 px ridge, 6,480 px ground and 8,424 px foreground each advance one length per circuit. All use the same elapsed clock and wrap independently. The camera moves 36 ground px/s. Full-width opaque backing covers the alpha cutouts. Nine masks, three paths, two branch targets and three retained drinking marks are recorded in [staging data](art/route/staging.json). Masks are for compositing future animals and stay outside the current ZIP. Placement needs another check once the actual animals occupy these paths.
+- **Native build** · `python3 tools/build.py --route` and `python3 tools/build.py --route --debug` create 0.4 ZIPs. BrighterScript 0.73.10 validated the new entry point. The release is 10,184,789 bytes. The largest image is 1,296 × 272 by width, the ground tiles are 720 × 720. At most four ground tiles are live including a forward neighbour. The other five stay offscreen and unloaded. The four tiles plus persistent ridge and foreground estimate 11,591,672 bytes decoded. Double buffering adds 7,372,800 bytes before Roku overhead.
+- **Evidence** · `python3 tools/verify_route.py` with Pillow and NumPy reproduced the release byte-for-byte and checked coverage, staging and tile replacement. The desktop renderer exercised 5,401 positions including the first frame of the next lap and 541 at 10×, with nine replacements each. The wrap matched the first frame pixel-for-pixel. A sampled comparison against untiled layers passed through every tile transition. On this Mac the normal pass measured median 1.64 ms, p95 2.59 ms and longest replacement frame 21.03 ms, excluding encoding. These Python timings do not predict TV performance. FFmpeg decoded 5,400, 660 and 600 frames respectively. Reviewed the art joins and both sides of tile boundaries at full resolution, sampled the accelerated route and compared the frames on either side of the normal-speed wrap.
+- **Hardware deferred** · The native cache loads the next PNG synchronously as a previous tile exits. It has substantial lead time before the image is needed, but decode work could still delay a frame. Test on target at the end, including device memory, activation, dismissal, sustained timing and soak. No physical device results are claimed.
+
+### 18 December 2026 · Recovery check
+
+No project build, render or verification job was still running. On `main` at `0a8827c`, the revised pilot and M4 work were present locally across 16 modified and 47 untracked files. Nothing was staged. Keep the untracked artwork, scripts, runtime files and review exports together with the tracked changes.
+
+Rechecked both BrightScript projects and ran `tools/verify.py` and `tools/verify_route.py` in a temporary copy. All four release and debug ZIPs matched the originals by SHA-256. The 750-frame pilot passed its foot, water and tree checks. Both route speeds passed all nine tile replacements and returned to the exact opening pixels. Re-exporting with `tools/route_art.py`, `tools/route_layers.py` and `tools/route_preview.py --stills` reproduced all 16 route images, nine masks, both JSON files and the six-view sheet byte-for-byte. FFmpeg decoded all six review clips without errors.
+
+### 18 December 2026 · M5 cast approved
+
+Mike approved the landscape loop and selected the first four designs on the [cast sheet](review/cast.jpg). The [cast table](art/cast.md) assigns actions to 01 Parasaurolophus, 02 Ankylosaurus, 03 Apatosaurus, 04 Iguanodon and the retained 06 Dryosaurus. Keep 0.3 and 0.4 intact. Physical Roku checks remain deferred to the final device pass.
+
+### 18 December 2026 · M5 desktop review ready
+
+- [Full 0.5 circuit](review/wildlife.mp4) · [Four seven-second details](review/companions.mp4) · [Source, profile and scene](review/companions.jpg) · [Six frames](review/wildlife.jpg) · [Twenty seconds crossing the origin](review/wildlife-loop.mp4). The full clip is one lap. The crossing clip continues into lap two. FFmpeg decoded 5,400, 840 and 600 frames respectively at 30 Hz. Checked motion samples from each action, grass and trunk coverage, the branch contact and both sides of the returning pond.
+- Reused the three Dryosaurus with their original contacts and clipped waves. The four new [Blender files](art/animals/) reopened with 60, 84, 96 and 60 absolute shape keys in cast order. The models use individual cross-sections, markings, limb paths and head geometry with the same orthographic view and sun. Reworked the neck curves after the first profile check. The views hidden in the source paintings are inferred. Armour, toe detail, body shadows and the stationary tail in the browsing shot merit visual review.
+- Two Parasaurolophus cross the meadow. Ankylosaurus lowers its beak at the meadow edge. Apatosaurus takes a branch at (3502, 287) and moves the canopy locally. Its hip is at (3230, 535) to accommodate the projected neck length. Iguanodon walks behind the narrow trunk and the large buttress. The paths use level stretches of dry grass and new local grass edges. The clearing uses the original M4 trunk masks. The fixed lower body of the browser is shared across frames, so its action fits in one sheet.
+- The [cast data](wildlife/cast.json) stores 15 Hz clip timings, anchors, stance and feeding events, legal transitions and schedules from seed 180126. Static animals keep individual clocks across the camera wrap. Walkers take complete strides and restart their paths off camera on a three-lap schedule. Adjusted the spacing of the meadow pair after a second-lap overlap test. Both pond crossings preserved registration, and all eight actors varied on the second pass.
+- Built with `python3 tools/build.py --wildlife` and `python3 tools/build.py --wildlife --debug`. BrighterScript validated the extracted release. All six ZIPs from 0.3 through 0.5 rebuilt byte-for-byte in a separate working copy. The [0.5 release](dist/Dinosaur-Valley-0.5.zip) is 21,946,058 bytes. See [README](README.md) for the local render, pack and test commands. Blender's external cache and thumbnail writes were sandboxed. The actual projects and render sequences completed.
+- `tools/verify_herd.py --exports` reconstructed all 300 new poses and checked 17,241 visible actor ticks across three passes. Travel per stride is 47.25 and 54 px for the meadow pair and 45 px for Iguanodon. The worst horizontal spread of a projected planted foot after root rounding was 0.94 px. The grazing and branch targets came within 0.34 and 0.47 px of their respective muzzle markers. Estimated peak resident PNGs are 53,768,504 bytes plus 7,372,800 for two HD buffers before runtime overhead. These estimates exclude decode transients and require a device check.
+
+Next is M6. Review the four new profiles and motion, then compare restrained glints and fern movement with the effects disabled. The seeded wrap is implemented. Two uninterrupted normal-speed laps, the device performance and soak checks, and the final TV review remain open.

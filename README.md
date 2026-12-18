@@ -1,4 +1,74 @@
-# Dinosaur Valley • Pond study 0.3
+# Dinosaur Valley • Wildlife 0.5
+
+[Three-minute wildlife circuit](review/wildlife.mp4) · [Four close views](review/companions.mp4) · [Reference comparisons](review/companions.jpg) · [Pond crossing](review/wildlife-loop.mp4) · [Six frames](review/wildlife.jpg)
+
+Eight individuals share five designs. The three Dryosaurus drink in the opening view. Two Parasaurolophus walk through the meadow at different times. Watch for Ankylosaurus grazing near the edge of the trees, Apatosaurus feeding at the canopy and Iguanodon crossing behind the trunks. The 28-second detail reel shows the four new animals in cast order for seven seconds each, enlarged from the same 720p frames. Only the camera loops every three minutes. Pauses and starts vary across passes.
+
+The [release ZIP](dist/Dinosaur-Valley-0.5.zip) and [diagnostic ZIP](dist/Dinosaur-Valley-0.5-debug.zip) are unsigned development builds. Use the [sideload instructions](#run-on-a-roku) below with 0.5 at the final hardware test. Both use the approved 0.4 landscape and 0.3 pond sprites. Desktop results cannot establish Roku launch, decode stalls, available memory or frame pacing.
+
+## Build and check M5
+
+From the project root, package the exported PNGs and timelines with Python 3. The builder inserts the cast layer between the bank and foreground in a copy of the 0.4 BrightScript source. The older builds remain independent.
+
+```sh
+python3 tools/build.py --wildlife
+python3 tools/build.py --wildlife --debug
+PY="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+"$PY" tools/verify_herd.py
+"$PY" tools/herd_preview.py
+```
+
+The checks and review renderer need Pillow and NumPy. Videos also need FFmpeg with libx264. Use `--stills` with the preview script to skip encoding. To validate the assembled native source with the local BrighterScript installation, run the following.
+
+```sh
+unzip -oq dist/Dinosaur-Valley-0.5.zip -d .work/m5/test-package
+.work/node_modules/.bin/bsc --rootDir .work/m5/test-package --createPackage false --copyToStaging false
+```
+
+To regenerate the four companions, save any manual Blender edits separately first. These commands replace their working scenes, intermediate renders and derived assets. The original references and earlier releases stay in place.
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P tools/herd.py -- all
+"$PY" tools/herd_pack.py
+python3 tools/build.py --wildlife
+python3 tools/build.py --wildlife --debug
+"$PY" tools/verify_herd.py --exports
+"$PY" tools/herd_preview.py
+```
+
+The [Blender scenes](art/animals/) contain absolute shape keys for the idle and action sequences. [Pose controls](tools/herd.py) reconstruct the hidden sides, feet and motion locally from one supplied pose per design. No third-party animal meshes or animation libraries were used. These are artistic approximations. In particular, the armour repeats, the feet have simplified toes and the contact shadows approximate the light. The giant's tail and feet stay still during its reach.
+
+The [packer](tools/herd_pack.py) exports cropped sprite regions, foot-relative offsets, contacts, legal transitions and seeded schedules in [cast.json](wildlife/cast.json). A schedule entry contains the exclusive end tick, clip index and starting travel in pixels. A tick lasts 1/15 second. The renderer distributes the clip's frames across that interval. Walkers take whole strides and return to their starting marks only when offscreen. Stationary animals run on individual clocks. [Native drawing](wildlife/source/animals.brs) loads each group's art 150 ground pixels before its zone enters view and releases the regions after the zone passes. The desktop preview caches sprites for encoding.
+
+---
+
+## Previous milestone • Landscape 0.4
+
+[Watch the three-minute circuit](review/circuit.mp4) · [Review at 10×](review/circuit-fast.mp4) · [Check the loop](review/shoreline-loop.mp4) · [View six frames](review/landscape.jpg)
+
+M4 is a silent, animal-free camera test. Follow the pond into grassland, past the tall conifers, through a shaded clearing and back to the same shore. The quick review includes two seconds on either side of the circuit. The normal-speed loop detail crosses the origin at 10 seconds. The previous 0.3 study with the animated Dryosaurus remains below.
+
+Use the [0.4 Roku ZIP](dist/Dinosaur-Valley-0.4.zip) or [0.4 timing build](dist/Dinosaur-Valley-0.4-debug.zip) for the eventual hardware test. Follow the sideload steps below, substituting the 0.4 package. In this version there should be no visible restart. The device renders local PNG layers using [BrightScript](route/source/valley.brs). The videos and working files are excluded. Device testing is deferred to the end of the project.
+
+## Build and check M4
+
+Run from the project root. ZIP creation needs only Python 3. The local tests and art exporter use NumPy and Pillow. Review encoding also uses FFmpeg with libx264.
+
+```sh
+python3 tools/build.py --route
+python3 tools/build.py --route --debug
+PY="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+"$PY" tools/verify_route.py
+"$PY" tools/route_preview.py
+```
+
+To regenerate the route assets before those commands, run `"$PY" tools/route_art.py` followed by `"$PY" tools/route_layers.py`. The first stage uses the existing pond exports and writes intermediate tree mattes in `.work/route`. The second exports the [route data](route/route.json), plant images and [animal staging guides](art/route/staging.json). The [five new masters](art/route/) came from built-in ImageGen using [text-only prompts](art/route/prompts.txt). No private reference files were uploaded. Optional static check with the validator installed below runs with `.work/node_modules/.bin/bsc --rootDir route --createPackage false --copyToStaging false`.
+
+The foreground, bank and distant hills wrap independently. The native renderer holds the current ground tile plus three ahead, loading one replacement every 20 seconds. Console timing is available in the diagnostic build. A synchronous PNG decode could cause a hitch on slower TVs. See [the progress log](PLAN.md) for desktop measurements and open device checks.
+
+---
+
+## Previous milestone • Pond study 0.3
 
 Open [the 25-second pan](review/pond.mp4) locally in QuickTime. Watch the [eight-second tracking detail](review/drink.mp4) to judge foot placement and weight transfer. The tracking view enlarges the same HD pixels three times. It adds no detail. The main pan starts mid-drink, reaches a second drink around 4.1 s and a third around 9.1 s. The shot deliberately resets at 25 seconds on Roku.
 
@@ -6,12 +76,12 @@ Open [the 25-second pan](review/pond.mp4) locally in QuickTime. Watch the [eight
 
 ## Run on a Roku
 
-The [release ZIP](dist/Dinosaur-Valley-0.3.zip) is an unsigned development sideload. The [diagnostic ZIP](dist/Dinosaur-Valley-0.3-debug.zip) adds console timings. Both render locally with BrightScript, without audio, video playback or interactive controls. Hardware validation is pending.
+For the earlier 0.3 study, the [release ZIP](dist/Dinosaur-Valley-0.3.zip) is an unsigned development sideload. The [diagnostic ZIP](dist/Dinosaur-Valley-0.3-debug.zip) adds console timings. Both render locally with BrightScript, without audio, video playback or interactive controls. Hardware validation is pending.
 
 1. Record the model and Roku OS from **Settings → System → About**, plus the display mode. The renderer requests 1280 × 720. Use a test device on the same network. Sideloading replaces the existing development app.
 2. Follow [Roku's developer setup](https://developer.roku.com/dev/docs/developer-setup). With an enrolled developer account, press Home three times, Up twice, then Right, Left, Right, Left, Right. Note the displayed device URL, enable the installer, review the licence, set a password and allow the reboot.
 3. Open that URL on the computer and sign in as `rokudev` with the password. In **Development Application Installer**, upload one of the ZIPs intact, select ZIP compression and install. Check the installer for compile errors.
-4. Use **Settings → Theme → Screensavers → Dinosaur Valley**. Choose Preview and then set it as the active screensaver. Look for a clean first frame, continuously covered edges, no seam between bank tiles, steady movement and a single expected restart. A standalone screensaver is listed in settings. See [Roku screensavers](https://developer.roku.com/dev/docs/screensavers).
+4. Use **Settings → Theme → Screensavers → Dinosaur Valley**. Choose Preview and then set it as the active screensaver. Look for a clean first frame, continuously covered edges, no seam between bank tiles, steady movement and the expected loop behaviour. The 0.3 pilot restarts after 25 seconds. The 0.4 circuit should run continuously. A standalone screensaver is listed in settings. See [Roku screensavers](https://developer.roku.com/dev/docs/screensavers).
 5. Set a short screensaver wait time under Theme. Leave the Home screen untouched for that interval, verify automatic launch, press a direction key once to dismiss and check the previous screen returns. Repeat after disconnecting the network to check offline operation. Restore the original wait time afterwards.
 6. For timing, install the diagnostic build and connect with `nc ROKU_IP 8087` on the local network. Preview for at least two passes. Record the 150-frame mean and longest interval alongside the model, OS, output resolution and any stutter. The 30 Hz target is 33.3 ms. Console statistics include presentation and waiting. No telemetry leaves the device.
 

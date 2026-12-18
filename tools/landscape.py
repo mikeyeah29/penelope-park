@@ -2,6 +2,7 @@
 from pathlib import Path
 from PIL import Image, ImageFilter, ImageDraw, ImageFont, ImageOps
 import numpy as np
+from canopy import canopy_alpha, distant_woodland
 
 L = Image.Resampling.LANCZOS
 src = Image.open('references/pond-opening-to-meadow.png').convert('RGB')
@@ -92,15 +93,16 @@ ImageDraw.Draw(band).line([(x,int(w)-5) for x,w in enumerate(waterline) if 259<x
 plate.paste(plate.filter(ImageFilter.GaussianBlur(.82)),mask=band.filter(ImageFilter.GaussianBlur(3)))
 plate.save('art/pond-clean.png')
 plate=plate.resize((2160,720),L)
-src.resize(plate.size,L).crop((0,0,1280,720)).save('review/reference.png')
-# Blend in the haze between the two most distant ridges. Keep the tree
-# crowns at bank speed so there are no holes under the translating skyline.
-yy,xx=np.mgrid[:720,:2160]
-mask=np.clip((yy-94+5*np.sin(xx/61))/55,0,1)
-mask=mask*mask*(3-2*mask)
-bank=plate.convert("RGBA")
-bank.putalpha(Image.fromarray(np.uint8(255*mask)))
-hills=plate.crop((0,0,1456,156))
+reference=src.resize(plate.size,L)
+reference.crop((0,0,1280,720)).save('review/reference.png')
+# The camera moves these two planes independently. All distant forest is
+# on the opaque backing, including the parts hidden in the first frame.
+mask=Image.new('L',plate.size,255)
+mask.paste(canopy_alpha(plate),(0,0))
+bank=plate.convert('RGBA')
+bank.putalpha(mask)
+bank.paste((0,0,0,0),(0,0,*plate.size),mask.point(lambda a:255 if a==0 else 0))
+hills=distant_woodland(reference,plate)
 hills.save(out/'ridge.png')
 for j in (0,1):
     bank.crop((1080*j,88,1080*(j+1),720)).save(out/f'bank{j}.png')

@@ -13,4 +13,16 @@ The labels below follow the supplied filenames. These are design IDs, with no in
 | 07 | 07 - nasutoceratops.png | Strong front three-quarter, grey flanks, red frill and swept horns | Medium | Low browse, turn and crop | Lateral horns and frill, rear body and hoof placements |
 | 08 | 08 - gallimimus.png | Front three-quarter, ochre bars, cream neck and dark shins | Medium, tall | Feeding uncertain, alert scan then walk | True profile, full tail, alternating footfalls |
 
-06 has the clearest small herbivore neck silhouette and a high hip that can pivot forward over fixed toes. The foreshortened tail needs length for balance. The panorama's original animals are composition cues only. Confirm which four companions to retain at the review gate.
+06 has the clearest small herbivore neck silhouette and a high hip that can pivot forward over fixed toes. The foreshortened tail needs length for balance. The panorama's original animals are composition cues only.
+
+## Approved cast · 18 December 2026
+
+Mike selected the first four designs on the contact sheet to join 06. Keep 05, 07 and 08 as unused references.
+
+| ID | Location | Resting pose | Action |
+|---|---|---|---|
+| 06 Dryosaurus | Pond | Alert, weight over both toes | Drink, raise head and swallow |
+| 01 Parasaurolophus | Meadow | Raised crest, folded forelimbs | Walk on hind feet, pause to scan |
+| 02 Ankylosaurus | Meadow edge | Wide stance, club held clear | Lower the beak to crop grass |
+| 03 Apatosaurus | Tall trees | Long neck held out above the shoulder | Reach, take leaves and chew |
+| 04 Iguanodon | Clearing | Forward lean on four feet | Walk past the tree trunks |
