@@ -1,4 +1,57 @@
-# Dinosaur Valley • Wildlife 0.5
+# Dinosaur Valley • Performance 0.7
+
+[0.7 release](dist/Dinosaur-Valley-0.7.zip) · [0.7 diagnostic build](dist/Dinosaur-Valley-0.7-debug.zip) · [Desktop test report](review/7a/README.md) · [Run on a Roku](#run-on-a-roku)
+
+The 0.7 player loads scenery and dinosaur sheets ahead of the camera. Estimated peak bitmap and screen buffer memory fell by 26%, from 71.2 to 52.4 MB. All 16,200 desktop frames matched 0.6 pixel for pixel, so the recordings below still show the route and timing. Roku playback and memory use remain unverified.
+
+## Build and check 7A
+
+Run from the repository root with Python 3.10 or later, Pillow and NumPy. The builder reads the supplied 0.6 release ZIP. If it is missing, rebuild it with `python3 tools/build.py --atmosphere` first.
+
+```sh
+python3 tools/build_7a.py
+python3 tools/build_7a.py --debug
+python3 tools/verify_7a.py
+python3 tools/profile_7a.py --laps 3
+```
+
+The profiler writes `.work/m7/profile.json` and fails if any RGB frame differs. The [recorded run](review/7a/profile.json) includes the package hashes. The [native player](performance/source/) uses [asynchronous texture requests](https://developer.roku.com/dev/docs/iftexturerequest) and [texture cache management](https://developer.roku.com/dev/docs/iftexturemanager). If a texture is late, the player keeps the last complete frame on screen.
+
+## Atmosphere 0.6
+
+[Effects comparison](review/motion-comparison.mp4) · [Pond crossing](review/valley-loop.mp4) · [Two full circuits](review/valley.mp4)
+
+Start with the 28-second comparison. The top view holds the ferns still and disables water and branch effects. The bottom view shows the same animal poses and camera timing with motion enabled. The four close views cover pond reflections, a drink, a bite and the fern tips. The labels appear only in this comparison.
+
+The 20-second crossing moves into the second lap at 10 seconds. The six-minute recording plays two continuous laps at 30 fps. On the first lap, watch the middle Dryosaurus start drinking at about 1 second and the Apatosaurus begin its reach at about 70 seconds. Animal timing changes on the return.
+
+The [0.6 release](dist/Dinosaur-Valley-0.6.zip) and [diagnostic build](dist/Dinosaur-Valley-0.6-debug.zip) remain available for comparisons. The renderer is silent, offline and uses local PNGs.
+
+## Build and check M6
+
+The supplied assets need only Python 3 to package. Run from the project root. For the previews and checks, use Python with NumPy and Pillow, FFmpeg with libx264 and macOS Arial Bold for the comparison labels.
+
+```sh
+python3 tools/build.py --atmosphere
+python3 tools/build.py --atmosphere --debug
+PY="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+"$PY" tools/verify_atmosphere.py --video
+```
+
+To regenerate the two PNG sheets and cue data, run `"$PY" tools/atmosphere.py` before building. To recreate the videos, run `"$PY" tools/atmosphere_preview.py` after building. Use `--details` to render only the comparison and crossing. Omit `--video` from verification to check just the packages and desktop renderer.
+
+The [effects generator](tools/atmosphere.py) uses the existing shoreline masks and procedural waves and leaf geometry. The [native player](atmosphere/source/effects.brs) follows the ground for the water and the faster foreground for the ferns. It releases the water sprites inland and loads them before the shore returns. The builder places the feeding branch behind the jaw in 0.6. No new external art is required.
+
+For static validation of the assembled source, use the BrighterScript installation described below.
+
+```sh
+unzip -oq dist/Dinosaur-Valley-0.6.zip -d .work/m6/app
+.work/node_modules/.bin/bsc --rootDir .work/m6/app --createPackage false --copyToStaging false
+```
+
+---
+
+## Previous milestone • Wildlife 0.5
 
 [Three-minute wildlife circuit](review/wildlife.mp4) · [Four close views](review/companions.mp4) · [Reference comparisons](review/companions.jpg) · [Pond crossing](review/wildlife-loop.mp4) · [Six frames](review/wildlife.jpg)
 
@@ -83,7 +136,7 @@ For the earlier 0.3 study, the [release ZIP](dist/Dinosaur-Valley-0.3.zip) is an
 3. Open that URL on the computer and sign in as `rokudev` with the password. In **Development Application Installer**, upload one of the ZIPs intact, select ZIP compression and install. Check the installer for compile errors.
 4. Use **Settings → Theme → Screensavers → Dinosaur Valley**. Choose Preview and then set it as the active screensaver. Look for a clean first frame, continuously covered edges, no seam between bank tiles, steady movement and the expected loop behaviour. The 0.3 pilot restarts after 25 seconds. The 0.4 circuit should run continuously. A standalone screensaver is listed in settings. See [Roku screensavers](https://developer.roku.com/dev/docs/screensavers).
 5. Set a short screensaver wait time under Theme. Leave the Home screen untouched for that interval, verify automatic launch, press a direction key once to dismiss and check the previous screen returns. Repeat after disconnecting the network to check offline operation. Restore the original wait time afterwards.
-6. For timing, install the diagnostic build and connect with `nc ROKU_IP 8087` on the local network. Preview for at least two passes. Record the 150-frame mean and longest interval alongside the model, OS, output resolution and any stutter. The 30 Hz target is 33.3 ms. Console statistics include presentation and waiting. No telemetry leaves the device.
+6. For timing, install the diagnostic build and connect with `nc ROKU_IP 8087` on the local network. Preview for at least two passes. Every 150 presented frames, 0.7 reports the median, 95th percentile, longest interval and number of holds. Record these alongside the model, OS, output resolution, texture errors and any visible stutter. Earlier builds report the mean and longest interval. The 30 Hz target is 33.3 ms. Console statistics include presentation and waiting. No telemetry leaves the device.
 
 ## Reproduce
 

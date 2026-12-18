@@ -1,0 +1,984 @@
+{
+  "laps": 3,
+  "platform": "Darwin arm64",
+  "python": "3.12.14",
+  "pillow": "13.0.0",
+  "baseline": {
+    "package_bytes": 23808372,
+    "sha256": "f436cbb64b3bff76b56bb1a66e68d9f1b29842edca7c67f66f568733a94d885e",
+    "initial_load_ms": 180.648,
+    "peak_png_bytes": 63795512,
+    "with_buffers": 71168312,
+    "peak_ground": 1030,
+    "peak_names": [
+      "ankylosaurus0",
+      "bracken",
+      "cycad",
+      "dryosaurus",
+      "fronds",
+      "ground1",
+      "ground2",
+      "ground3",
+      "ground4",
+      "leaves",
+      "log",
+      "palm",
+      "parasaurolophus0",
+      "ridge",
+      "ripples",
+      "shadow0",
+      "shadow1",
+      "shadow2",
+      "treefern",
+      "turf0",
+      "turf1",
+      "turf2",
+      "water"
+    ],
+    "all_frames": {
+      "samples": 16200,
+      "median_ms": 2.205,
+      "p95_ms": 3.149,
+      "max_ms": 61.51,
+      "over_budget": 16
+    },
+    "segments": {
+      "pond": {
+        "samples": 1149,
+        "median_ms": 2.705,
+        "p95_ms": 3.128,
+        "max_ms": 61.51,
+        "over_budget": 1
+      },
+      "tile_boundary": {
+        "samples": 135,
+        "median_ms": 2.282,
+        "p95_ms": 15.699,
+        "max_ms": 20.53,
+        "over_budget": 0
+      },
+      "wrap": {
+        "samples": 357,
+        "median_ms": 2.333,
+        "p95_ms": 2.819,
+        "max_ms": 13.86,
+        "over_budget": 0
+      },
+      "load_frame": {
+        "samples": 44,
+        "median_ms": 17.273,
+        "p95_ms": 55.563,
+        "max_ms": 56.595,
+        "over_budget": 15
+      },
+      "large_browser": {
+        "samples": 1599,
+        "median_ms": 2.048,
+        "p95_ms": 2.735,
+        "max_ms": 56.595,
+        "over_budget": 3
+      },
+      "busiest_herd": {
+        "samples": 461,
+        "median_ms": 2.913,
+        "p95_ms": 3.48,
+        "max_ms": 5.763,
+        "over_budget": 0
+      }
+    },
+    "max_actors": 5,
+    "max_alpha_draws": 31,
+    "worst_frame": 241,
+    "waits": [],
+    "loads": [
+      {
+        "frame": 600,
+        "names": [
+          "ground4"
+        ],
+        "ms": 16.348
+      },
+      {
+        "frame": 858,
+        "names": [
+          "ankylosaurus0"
+        ],
+        "ms": 55.455
+      },
+      {
+        "frame": 1200,
+        "names": [
+          "ground5"
+        ],
+        "ms": 15.781
+      },
+      {
+        "frame": 1242,
+        "names": [
+          "apatosaurus0"
+        ],
+        "ms": 43.017
+      },
+      {
+        "frame": 1800,
+        "names": [
+          "ground6"
+        ],
+        "ms": 14.862
+      },
+      {
+        "frame": 2400,
+        "names": [
+          "ground7"
+        ],
+        "ms": 18.328
+      },
+      {
+        "frame": 2492,
+        "names": [
+          "iguanodon0"
+        ],
+        "ms": 56.595
+      },
+      {
+        "frame": 3000,
+        "names": [
+          "ground8"
+        ],
+        "ms": 15.374
+      },
+      {
+        "frame": 3600,
+        "names": [
+          "ground0"
+        ],
+        "ms": 14.205
+      },
+      {
+        "frame": 3908,
+        "names": [
+          "water"
+        ],
+        "ms": 18.505
+      },
+      {
+        "frame": 4200,
+        "names": [
+          "ground1"
+        ],
+        "ms": 12.939
+      },
+      {
+        "frame": 4592,
+        "names": [
+          "dryosaurus",
+          "ripples",
+          "shadow0",
+          "shadow1",
+          "shadow2",
+          "turf0",
+          "turf1",
+          "turf2"
+        ],
+        "ms": 34.116
+      },
+      {
+        "frame": 4800,
+        "names": [
+          "ground2"
+        ],
+        "ms": 13.978
+      },
+      {
+        "frame": 5300,
+        "names": [
+          "parasaurolophus0"
+        ],
+        "ms": 51.118
+      },
+      {
+        "frame": 5400,
+        "names": [
+          "ground3"
+        ],
+        "ms": 13.789
+      },
+      {
+        "frame": 6000,
+        "names": [
+          "ground4"
+        ],
+        "ms": 20.53
+      },
+      {
+        "frame": 6258,
+        "names": [
+          "ankylosaurus0"
+        ],
+        "ms": 55.582
+      },
+      {
+        "frame": 6600,
+        "names": [
+          "ground5"
+        ],
+        "ms": 15.665
+      },
+      {
+        "frame": 6642,
+        "names": [
+          "apatosaurus0"
+        ],
+        "ms": 42.525
+      },
+      {
+        "frame": 7200,
+        "names": [
+          "ground6"
+        ],
+        "ms": 14.495
+      },
+      {
+        "frame": 7800,
+        "names": [
+          "ground7"
+        ],
+        "ms": 17.6
+      },
+      {
+        "frame": 7892,
+        "names": [
+          "iguanodon0"
+        ],
+        "ms": 52.479
+      },
+      {
+        "frame": 8400,
+        "names": [
+          "ground8"
+        ],
+        "ms": 15.558
+      },
+      {
+        "frame": 9000,
+        "names": [
+          "ground0"
+        ],
+        "ms": 13.999
+      },
+      {
+        "frame": 9308,
+        "names": [
+          "water"
+        ],
+        "ms": 18.918
+      },
+      {
+        "frame": 9600,
+        "names": [
+          "ground1"
+        ],
+        "ms": 13.391
+      },
+      {
+        "frame": 9992,
+        "names": [
+          "dryosaurus",
+          "ripples",
+          "shadow0",
+          "shadow1",
+          "shadow2",
+          "turf0",
+          "turf1",
+          "turf2"
+        ],
+        "ms": 33.457
+      },
+      {
+        "frame": 10200,
+        "names": [
+          "ground2"
+        ],
+        "ms": 15.111
+      },
+      {
+        "frame": 10700,
+        "names": [
+          "parasaurolophus0"
+        ],
+        "ms": 48.134
+      },
+      {
+        "frame": 10800,
+        "names": [
+          "ground3"
+        ],
+        "ms": 13.86
+      },
+      {
+        "frame": 11400,
+        "names": [
+          "ground4"
+        ],
+        "ms": 16.946
+      },
+      {
+        "frame": 11658,
+        "names": [
+          "ankylosaurus0"
+        ],
+        "ms": 55.89
+      },
+      {
+        "frame": 12000,
+        "names": [
+          "ground5"
+        ],
+        "ms": 15.514
+      },
+      {
+        "frame": 12042,
+        "names": [
+          "apatosaurus0"
+        ],
+        "ms": 42.314
+      },
+      {
+        "frame": 12600,
+        "names": [
+          "ground6"
+        ],
+        "ms": 15.6
+      },
+      {
+        "frame": 13200,
+        "names": [
+          "ground7"
+        ],
+        "ms": 18.226
+      },
+      {
+        "frame": 13292,
+        "names": [
+          "iguanodon0"
+        ],
+        "ms": 51.07
+      },
+      {
+        "frame": 13800,
+        "names": [
+          "ground8"
+        ],
+        "ms": 15.333
+      },
+      {
+        "frame": 14400,
+        "names": [
+          "ground0"
+        ],
+        "ms": 15.348
+      },
+      {
+        "frame": 14708,
+        "names": [
+          "water"
+        ],
+        "ms": 18.157
+      },
+      {
+        "frame": 15000,
+        "names": [
+          "ground1"
+        ],
+        "ms": 13.992
+      },
+      {
+        "frame": 15392,
+        "names": [
+          "dryosaurus",
+          "ripples",
+          "shadow0",
+          "shadow1",
+          "shadow2",
+          "turf0",
+          "turf1",
+          "turf2"
+        ],
+        "ms": 33.628
+      },
+      {
+        "frame": 15600,
+        "names": [
+          "ground2"
+        ],
+        "ms": 14.203
+      },
+      {
+        "frame": 16100,
+        "names": [
+          "parasaurolophus0"
+        ],
+        "ms": 47.691
+      }
+    ],
+    "slow_decodes": [
+      [
+        2492,
+        "iguanodon0",
+        53.583
+      ],
+      [
+        11658,
+        "ankylosaurus0",
+        52.771
+      ],
+      [
+        6258,
+        "ankylosaurus0",
+        52.299
+      ],
+      [
+        858,
+        "ankylosaurus0",
+        52.108
+      ],
+      [
+        7892,
+        "iguanodon0",
+        49.765
+      ],
+      [
+        13292,
+        "iguanodon0",
+        48.781
+      ],
+      [
+        5300,
+        "parasaurolophus0",
+        48.088
+      ],
+      [
+        0,
+        "parasaurolophus0",
+        47.072
+      ],
+      [
+        10700,
+        "parasaurolophus0",
+        45.423
+      ],
+      [
+        16100,
+        "parasaurolophus0",
+        44.886
+      ]
+    ]
+  },
+  "candidate": {
+    "package_bytes": 24050067,
+    "sha256": "93074c406a06b56afc3ec1714d4b0f4b7a5600d03e1fcd1fb6b09232e5b1dc64",
+    "initial_load_ms": 134.175,
+    "peak_png_bytes": 45073208,
+    "with_buffers": 52446008,
+    "peak_ground": 1544,
+    "peak_names": [
+      "ankylosaurus0",
+      "ankylosaurus1",
+      "ankylosaurus2",
+      "apatosaurus0",
+      "bracken",
+      "cycad",
+      "fronds",
+      "ground2",
+      "ground3",
+      "ground4",
+      "leaves",
+      "log",
+      "palm",
+      "parasaurolophus0",
+      "ridge",
+      "treefern"
+    ],
+    "all_frames": {
+      "samples": 16200,
+      "median_ms": 2.186,
+      "p95_ms": 2.969,
+      "max_ms": 41.569,
+      "over_budget": 1
+    },
+    "segments": {
+      "pond": {
+        "samples": 1149,
+        "median_ms": 2.671,
+        "p95_ms": 3.541,
+        "max_ms": 4.594,
+        "over_budget": 0
+      },
+      "tile_boundary": {
+        "samples": 135,
+        "median_ms": 2.292,
+        "p95_ms": 3.303,
+        "max_ms": 3.628,
+        "over_budget": 0
+      },
+      "wrap": {
+        "samples": 357,
+        "median_ms": 2.318,
+        "p95_ms": 2.964,
+        "max_ms": 4.057,
+        "over_budget": 0
+      },
+      "load_frame": {
+        "samples": 50,
+        "median_ms": 2.997,
+        "p95_ms": 4.095,
+        "max_ms": 4.845,
+        "over_budget": 0
+      },
+      "large_browser": {
+        "samples": 1599,
+        "median_ms": 1.992,
+        "p95_ms": 2.314,
+        "max_ms": 4.37,
+        "over_budget": 0
+      },
+      "busiest_herd": {
+        "samples": 461,
+        "median_ms": 2.788,
+        "p95_ms": 3.164,
+        "max_ms": 4.261,
+        "over_budget": 0
+      }
+    },
+    "max_actors": 5,
+    "max_alpha_draws": 32,
+    "worst_frame": 9584,
+    "waits": [],
+    "loads": [
+      {
+        "frame": 600,
+        "names": [
+          "ground3"
+        ],
+        "ms": 3.394
+      },
+      {
+        "frame": 968,
+        "names": [
+          "ankylosaurus0"
+        ],
+        "ms": 3.572
+      },
+      {
+        "frame": 1016,
+        "names": [
+          "ankylosaurus1"
+        ],
+        "ms": 3.796
+      },
+      {
+        "frame": 1143,
+        "names": [
+          "ankylosaurus2"
+        ],
+        "ms": 2.834
+      },
+      {
+        "frame": 1200,
+        "names": [
+          "ground4"
+        ],
+        "ms": 2.807
+      },
+      {
+        "frame": 1287,
+        "names": [
+          "apatosaurus0"
+        ],
+        "ms": 2.984
+      },
+      {
+        "frame": 1800,
+        "names": [
+          "ground5"
+        ],
+        "ms": 3.154
+      },
+      {
+        "frame": 2400,
+        "names": [
+          "ground6"
+        ],
+        "ms": 2.907
+      },
+      {
+        "frame": 2537,
+        "names": [
+          "iguanodon0"
+        ],
+        "ms": 2.154
+      },
+      {
+        "frame": 3000,
+        "names": [
+          "ground7"
+        ],
+        "ms": 2.78
+      },
+      {
+        "frame": 3600,
+        "names": [
+          "ground8"
+        ],
+        "ms": 2.911
+      },
+      {
+        "frame": 3920,
+        "names": [
+          "water"
+        ],
+        "ms": 2.73
+      },
+      {
+        "frame": 4200,
+        "names": [
+          "ground0"
+        ],
+        "ms": 2.669
+      },
+      {
+        "frame": 4637,
+        "names": [
+          "dryosaurus",
+          "ripples",
+          "shadow0",
+          "shadow1",
+          "shadow2",
+          "turf0",
+          "turf1",
+          "turf2"
+        ],
+        "ms": 3.917
+      },
+      {
+        "frame": 4800,
+        "names": [
+          "ground1"
+        ],
+        "ms": 3.0
+      },
+      {
+        "frame": 5345,
+        "names": [
+          "parasaurolophus0"
+        ],
+        "ms": 3.785
+      },
+      {
+        "frame": 5400,
+        "names": [
+          "ground2"
+        ],
+        "ms": 2.795
+      },
+      {
+        "frame": 6000,
+        "names": [
+          "ground3"
+        ],
+        "ms": 3.499
+      },
+      {
+        "frame": 6368,
+        "names": [
+          "ankylosaurus0"
+        ],
+        "ms": 4.127
+      },
+      {
+        "frame": 6416,
+        "names": [
+          "ankylosaurus1"
+        ],
+        "ms": 3.947
+      },
+      {
+        "frame": 6543,
+        "names": [
+          "ankylosaurus2"
+        ],
+        "ms": 3.274
+      },
+      {
+        "frame": 6600,
+        "names": [
+          "ground4"
+        ],
+        "ms": 2.664
+      },
+      {
+        "frame": 6687,
+        "names": [
+          "apatosaurus0"
+        ],
+        "ms": 3.984
+      },
+      {
+        "frame": 7200,
+        "names": [
+          "ground5"
+        ],
+        "ms": 2.269
+      },
+      {
+        "frame": 7800,
+        "names": [
+          "ground6"
+        ],
+        "ms": 2.402
+      },
+      {
+        "frame": 7937,
+        "names": [
+          "iguanodon0"
+        ],
+        "ms": 2.297
+      },
+      {
+        "frame": 8400,
+        "names": [
+          "ground7"
+        ],
+        "ms": 2.7
+      },
+      {
+        "frame": 9000,
+        "names": [
+          "ground8"
+        ],
+        "ms": 2.639
+      },
+      {
+        "frame": 9320,
+        "names": [
+          "water"
+        ],
+        "ms": 2.983
+      },
+      {
+        "frame": 9600,
+        "names": [
+          "ground0"
+        ],
+        "ms": 2.685
+      },
+      {
+        "frame": 10037,
+        "names": [
+          "dryosaurus",
+          "ripples",
+          "shadow0",
+          "shadow1",
+          "shadow2",
+          "turf0",
+          "turf1",
+          "turf2"
+        ],
+        "ms": 3.644
+      },
+      {
+        "frame": 10200,
+        "names": [
+          "ground1"
+        ],
+        "ms": 3.028
+      },
+      {
+        "frame": 10745,
+        "names": [
+          "parasaurolophus0"
+        ],
+        "ms": 3.588
+      },
+      {
+        "frame": 10800,
+        "names": [
+          "ground2"
+        ],
+        "ms": 3.31
+      },
+      {
+        "frame": 11400,
+        "names": [
+          "ground3"
+        ],
+        "ms": 3.077
+      },
+      {
+        "frame": 11768,
+        "names": [
+          "ankylosaurus0"
+        ],
+        "ms": 3.698
+      },
+      {
+        "frame": 11816,
+        "names": [
+          "ankylosaurus1"
+        ],
+        "ms": 3.628
+      },
+      {
+        "frame": 11943,
+        "names": [
+          "ankylosaurus2"
+        ],
+        "ms": 4.845
+      },
+      {
+        "frame": 12000,
+        "names": [
+          "ground4"
+        ],
+        "ms": 3.153
+      },
+      {
+        "frame": 12087,
+        "names": [
+          "apatosaurus0"
+        ],
+        "ms": 3.932
+      },
+      {
+        "frame": 12600,
+        "names": [
+          "ground5"
+        ],
+        "ms": 2.993
+      },
+      {
+        "frame": 13200,
+        "names": [
+          "ground6"
+        ],
+        "ms": 2.496
+      },
+      {
+        "frame": 13337,
+        "names": [
+          "iguanodon0"
+        ],
+        "ms": 2.252
+      },
+      {
+        "frame": 13800,
+        "names": [
+          "ground7"
+        ],
+        "ms": 3.263
+      },
+      {
+        "frame": 14400,
+        "names": [
+          "ground8"
+        ],
+        "ms": 2.448
+      },
+      {
+        "frame": 14720,
+        "names": [
+          "water"
+        ],
+        "ms": 2.922
+      },
+      {
+        "frame": 15000,
+        "names": [
+          "ground0"
+        ],
+        "ms": 2.992
+      },
+      {
+        "frame": 15437,
+        "names": [
+          "dryosaurus",
+          "ripples",
+          "shadow0",
+          "shadow1",
+          "shadow2",
+          "turf0",
+          "turf1",
+          "turf2"
+        ],
+        "ms": 4.144
+      },
+      {
+        "frame": 15600,
+        "names": [
+          "ground1"
+        ],
+        "ms": 2.453
+      },
+      {
+        "frame": 16145,
+        "names": [
+          "parasaurolophus0"
+        ],
+        "ms": 4.057
+      }
+    ],
+    "slow_decodes": [
+      [
+        13337,
+        "iguanodon0",
+        52.464
+      ],
+      [
+        7937,
+        "iguanodon0",
+        51.983
+      ],
+      [
+        2537,
+        "iguanodon0",
+        51.93
+      ],
+      [
+        16145,
+        "parasaurolophus0",
+        46.522
+      ],
+      [
+        12087,
+        "apatosaurus0",
+        46.244
+      ],
+      [
+        5345,
+        "parasaurolophus0",
+        46.208
+      ],
+      [
+        1287,
+        "apatosaurus0",
+        45.981
+      ],
+      [
+        6687,
+        "apatosaurus0",
+        45.678
+      ],
+      [
+        10745,
+        "parasaurolophus0",
+        44.837
+      ],
+      [
+        0,
+        "parasaurolophus0",
+        40.884
+      ]
+    ]
+  },
+  "differing_frames": 0
+}

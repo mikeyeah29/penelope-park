@@ -80,14 +80,29 @@ Use the following timings to storyboard a first three-minute circuit. Adjust for
 
 ## M6 · Finish the illusion and the loop
 
-- [ ] Add restrained, local animation to water glints, ripples, fern tips and feeding branches. Keep most of the scene still. Compare with effects switched off.
+- [x] Add restrained, local animation to water glints, ripples, fern tips and feeding branches. Keep most of the scene still. Compare with effects switched off.
 - [x] Wrap the camera without resetting animal states. Draw objects near the seam in the correct wrapped position and avoid duplicate spawns. Preload the opening tiles before the final turn.
-- [ ] Capture the last ten seconds followed by the first ten seconds. Check frame by frame for position jumps, changing exposure, missing sprites and shadow flicker. Watch two full loops at normal speed.
+- [x] Capture the last ten seconds followed by the first ten seconds. Check frame by frame for position jumps, changing exposure, missing sprites and shadow flicker. Watch two full loops at normal speed.
 - [ ] Review on the TV from typical viewing distance. Tune the speed so the viewer has time to see a complete drink or bite. Simplify any distracting movement.
 
 **Pass when** the join is hard to spot and the scene stays calm through repeated viewing.
 
-## M7 · Profile, test and deliver
+## M7A · Establish a performance baseline
+
+- [x] Profile 0.6 and 0.7 on desktop over the same three laps. Include the pond, busiest herd, largest browser, tile transitions and loop boundary. Record package size, estimated working memory, median, 95th percentile and worst draw time.
+- [x] Reduce transparent sprite area and ground tile residency. Request local textures ahead of use, release them after use and report missed deadlines in the diagnostic build.
+- [x] Compare every rendered desktop frame against 0.6, verify scaled poses and test texture coverage through wraps and skipped intervals. Retest the slowest frame.
+- [ ] When a Roku is available, check the native texture lifecycle, actual memory pressure, holds and presentation timing. Desktop testing is the agreed scope for now.
+
+## M8 · Refine the existing dinosaurs
+
+- [ ] Review the current animals in motion, choose which details or actions to improve and compare the changes against the 0.6 recordings and 0.7 performance results.
+
+## M9 · Optional cast expansion
+
+- [ ] Agree on any additions before production. Check the spacing, behaviour and memory cost of each addition on the full route.
+
+## M10 · Final profile, device tests and delivery
 
 - [ ] Measure the busiest herd, largest sprite, tile transitions and loop boundary. Record median and 95th percentile frame times, longest stall, working bitmap estimate and package size. Aim for a 33 ms frame budget at 30 fps. Investigate spikes and avoid file decoding in the draw loop.
 - [ ] If performance falls short, trim transparent margins, reuse sheets, reduce offscreen work and simplify distant effects first. Retest the same camera path after each change. Compare 720p and 1080p only on supported hardware.
@@ -177,4 +192,17 @@ Mike approved the landscape loop and selected the first four designs on the [cas
 - Built with `python3 tools/build.py --wildlife` and `python3 tools/build.py --wildlife --debug`. BrighterScript validated the extracted release. All six ZIPs from 0.3 through 0.5 rebuilt byte-for-byte in a separate working copy. The [0.5 release](dist/Dinosaur-Valley-0.5.zip) is 21,946,058 bytes. See [README](README.md) for the local render, pack and test commands. Blender's external cache and thumbnail writes were sandboxed. The actual projects and render sequences completed.
 - `tools/verify_herd.py --exports` reconstructed all 300 new poses and checked 17,241 visible actor ticks across three passes. Travel per stride is 47.25 and 54 px for the meadow pair and 45 px for Iguanodon. The worst horizontal spread of a projected planted foot after root rounding was 0.94 px. The grazing and branch targets came within 0.34 and 0.47 px of their respective muzzle markers. Estimated peak resident PNGs are 53,768,504 bytes plus 7,372,800 for two HD buffers before runtime overhead. These estimates exclude decode transients and require a device check.
 
-Next is M6. Review the four new profiles and motion, then compare restrained glints and fern movement with the effects disabled. The seeded wrap is implemented. Two uninterrupted normal-speed laps, the device performance and soak checks, and the final TV review remain open.
+### 18 December 2026 · M6 desktop review ready
+
+- [Effects off and on](review/motion-comparison.mp4) · [Twenty-second crossing](review/valley-loop.mp4) · [Two continuous laps](review/valley.mp4). The comparison shows the same poses and camera in each panel. The close-ups revealed a straight edge cutting into the Apatosaurus muzzle. Moved the branch behind the head in 0.6 and checked the bite again.
+- Added twelve areas of changing reflected light, five occasional surface disturbances and nine foreground fern placements. Checked each water frame against the pond and inlet masks. Repositioned fronds that appeared detached in the first pass. The frond generator projects paired leaflets from bending stems with different wind phases. The branch follows the existing contact marker for fifteen animal ticks. The camera and animal schedules are unchanged.
+- The desktop check used a real-time FFmpeg playback analysis of all 10,800 frames at 30 Hz and visual inspection of sampled frames and enlarged details. No black frames or freezes were detected. The largest adjacent change in average full-frame luma was 0.17 on an 8-bit scale. At the two crossings, 1,200 source frames passed camera registration and exposure checks. The 3,532 visible pond-animal comparisons matched the prior dry-bank pixels, including shadows. All 600 encoded crossing frames were compared to their corresponding source renders. A human sofa-distance review remains open.
+- Kept the 36 px/s camera. Each lap includes at least one full eight-second drink and one full 4.8-second browse in view. Complete browsing actions start at 70.33 and 249.2 seconds in the recording.
+- Built with `python3 tools/build.py --atmosphere` and `python3 tools/build.py --atmosphere --debug`. BrighterScript validated the assembled source. Ran `tools/verify_atmosphere.py --video` with the bundled Python and FFmpeg. All eight release and diagnostic ZIPs from 0.3 to 0.6 reproduced byte-for-byte in a separate copy, as did the regenerated effects. The [release](dist/Dinosaur-Valley-0.6.zip) is 23,808,372 bytes. The [README](README.md) includes the reproduction commands.
+- The water sheet is released inland. Estimated peak live PNGs are 63,795,512 bytes plus 7,372,800 bytes for two HD buffers, excluding decoder and runtime overhead. The estimate is a device-test concern. Asset loading is still synchronous. No Roku performance result is claimed.
+
+### M7A · Desktop pass complete
+
+- Built the [0.7 release](dist/Dinosaur-Valley-0.7.zip) and [diagnostic package](dist/Dinosaur-Valley-0.7-debug.zip) from 0.6 with `python3 tools/build_7a.py` and its `--debug` option. Both reproduced byte-for-byte in an isolated build. The earlier ZIPs and atmosphere exports retained their checksums.
+- Ran `python3 tools/verify_7a.py` and `python3 tools/profile_7a.py --laps 3`. All 16,200 desktop frames matched. Estimated peak PNGs plus two HD buffers fell from 71.2 to 52.4 MB. Frames over 33.3 ms fell from 16 to one. The remaining spike did not repeat in eight focused replays. See the [test report and limitations](review/7a/README.md).
+- Next creative step is M8, reviewing the existing dinosaurs. Keep the native 7A checks, M6 sofa-distance review, earlier device checks and final one-hour soak open. Review the overall pace and watch for distracting repetition in the glints and ferns.

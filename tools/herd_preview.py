@@ -28,12 +28,14 @@ def loaded(g,c):
 def origin(g,c):return -c+(DATA['travel'] if c>g['bounds'][1] else 0)
 
 class Wildlife:
-    def __init__(self):
+    def __init__(self,groups=GROUPS,contacts=True):
         self.player=Player()
         self.art={}
+        self.groups=groups
+        self.contacts=contacts
     @lru_cache(maxsize=1024)
     def sprite(self,index,id,size):
-        g=GROUPS[index]
+        g=self.groups[index]
         k,left,top,w,h,dx,dy=g['cells'][id]
         name=g['images'][k]
         if name not in self.art:
@@ -44,7 +46,7 @@ class Wildlife:
         return im,rnd(dx*size),rnd(dy*size)
     def animals(self,frame,n,c):
         tick=n*CAST['fps']//FPS
-        for i,g in enumerate(GROUPS):
+        for i,g in enumerate(self.groups):
             if not loaded(g,c):continue
             o=origin(g,c)
             def draw(id,x,y,size=1):
@@ -54,15 +56,18 @@ class Wildlife:
                 pose,x,y=state(g,a,tick)
                 x+=o
                 if 'shadow' in a:draw(a['shadow'],x,y)
+                event=g['events'][0] if self.contacts and g['name']=='apatosaurus' else None
+                leaf=None
+                if event:
+                    k=pose-event['pose']
+                    if 0<=k<len(event['cells']):leaf=event['cells'][k]
+                if leaf is not None and event.get('behind'):draw(leaf,o,0)
                 for id in g['poses'][pose]:draw(id,x,y,a['size'])
                 if 'turf' in a:
                     draw(a['turf'],x,y)
                     ring=a['rings'][pose]
-                    if ring>=0:draw(ring,x,y)
-                if g['name']=='apatosaurus':
-                    event=g['events'][0]
-                    k=pose-event['pose']
-                    if 0<=k<len(event['cells']):draw(event['cells'][k],o,0)
+                    if self.contacts and ring>=0:draw(ring,x,y)
+                if leaf is not None and not event.get('behind'):draw(leaf,o,0)
             for id in g['after']:draw(id,o,0)
     def draw(self,n):return self.player.draw(n,self.animals)
 
