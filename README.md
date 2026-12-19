@@ -2,6 +2,8 @@
 
 [0.7 release](dist/Dinosaur-Valley-0.7.zip) · [0.7 diagnostic build](dist/Dinosaur-Valley-0.7-debug.zip) · [Desktop test report](review/7a/README.md) · [Run on a Roku](#run-on-a-roku)
 
+The current art studies are [Parasaurolophus in the meadow](#parasaurolophus-study-8a) and [Iguanodon in the clearing](#iguanodon-study-8a). The six-minute recording in `review/valley.mp4` uses Git LFS. If a checkout contains only its pointer, run `git lfs pull` with Git LFS installed.
+
 The 0.7 player loads scenery and dinosaur sheets ahead of the camera. Estimated peak bitmap and screen buffer memory fell by 26%, from 71.2 to 52.4 MB. All 16,200 desktop frames matched 0.6 pixel for pixel, so the recordings below still show the route and timing. Roku playback and memory use remain unverified.
 
 ## Build and check 7A
@@ -16,6 +18,38 @@ python3 tools/profile_7a.py --laps 3
 ```
 
 The profiler writes `.work/m7/profile.json` and fails if any RGB frame differs. The [recorded run](review/7a/profile.json) includes the package hashes. The [native player](performance/source/) uses [asynchronous texture requests](https://developer.roku.com/dev/docs/iftexturerequest) and [texture cache management](https://developer.roku.com/dev/docs/iftexturemanager). If a texture is late, the player keeps the last complete frame on screen.
+
+## Parasaurolophus study 8A
+
+[Reference and profiles](review/8a/parasaurolophus.png) · [Motion comparison](review/8a/parasaurolophus-comparison.mp4) · [Full meadow](review/8a/meadow.mp4) · [Editable Blender model](art/animals/parasaurolophus-8a.blend)
+
+The redesigned crest sweeps forward over the bridge of the bill. The eyelids follow the existing blink and the cheek uses a finer pattern than the neck. The comparison follows the nearer animal for 12 seconds. The [wide view](review/8a/meadow.png) shows the same model at full scale and seven-eighths scale. Neither 8A study changes the 0.7 release.
+
+The following commands read the original model and replace the separate Parasaurolophus 8A study outputs. Save hand edits to the study separately first. Both studies use the same Blender exporter, Python dependencies and video tools.
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P tools/parasaurolophus_8a.py -- bake
+PY="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+"$PY" tools/review_8a.py --parasaurolophus
+```
+
+Use `-- study` in place of `-- bake` for the quick portrait in `.work/m8p/draft.png`. The review renderer reads the baked poses. It rebuilds both sprite regions crossed by the crest and checks the same 360 landscape frames at both animal scales.
+
+## Iguanodon study 8A
+
+[Reference and profiles](review/8a/iguanodon.png) · [Motion comparison](review/8a/comparison.mp4) · [Full clearing](review/8a/clearing.mp4) · [Editable Blender model](art/animals/iguanodon-8a.blend)
+
+Both 12-second clips use the same stretch of the second lap. The comparison follows the head through a blink and a walk. The full view shows how much detail survives at 1280 × 720. The desktop preview replaces only the front portion of the Iguanodon sprite. It uses the 0.6 scene and timing verified against 0.7. The 0.7 packages still contain the original head.
+
+To regenerate the study on this Mac, save any hand edits to the 8A scene separately first. The bake reads the original model and writes the separate 8A scene, two portraits and 60 poses. The review script needs Pillow, NumPy, FFmpeg with libx264 and the macOS Arial and Georgia fonts.
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P tools/iguanodon_8a.py -- bake
+PY="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+"$PY" tools/review_8a.py
+```
+
+Use `-- study` in place of `-- bake` for a quick Blender portrait in `.work/m8/draft.png`. It leaves the saved scenes and review files alone.
 
 ## Atmosphere 0.6
 

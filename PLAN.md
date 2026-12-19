@@ -96,7 +96,12 @@ Use the following timings to storyboard a first three-minute circuit. Adjust for
 
 ## M8 · Refine the existing dinosaurs
 
-- [ ] Review the current animals in motion, choose which details or actions to improve and compare the changes against the 0.6 recordings and 0.7 performance results.
+- [x] 8A pilot. Model the Iguanodon head separately and compare the reference, original and revised profiles. Show the same idle and walk in the clearing at full scene size and enlarged.
+- [x] Mike approved the Iguanodon direction. Build a separate Parasaurolophus study with its own crest, eye and bill. Check both meadow scales.
+- [ ] Review the Parasaurolophus study, then continue with Ankylosaurus, Apatosaurus and Dryosaurus. Give each species its own head profile.
+- [ ] 8B. Refine gaze, head turns, chewing, swallowing and pauses where they help the action read.
+- [ ] 8C. Review feet, joints, neck transitions and hide detail in motion.
+- [ ] 8D. Integrate approved changes, compare with the 0.6 recordings and rerun the 7A performance tests against 0.7.
 
 ## M9 · Optional cast expansion
 
@@ -206,3 +211,15 @@ Mike approved the landscape loop and selected the first four designs on the [cas
 - Built the [0.7 release](dist/Dinosaur-Valley-0.7.zip) and [diagnostic package](dist/Dinosaur-Valley-0.7-debug.zip) from 0.6 with `python3 tools/build_7a.py` and its `--debug` option. Both reproduced byte-for-byte in an isolated build. The earlier ZIPs and atmosphere exports retained their checksums.
 - Ran `python3 tools/verify_7a.py` and `python3 tools/profile_7a.py --laps 3`. All 16,200 desktop frames matched. Estimated peak PNGs plus two HD buffers fell from 71.2 to 52.4 MB. Frames over 33.3 ms fell from 16 to one. The remaining spike did not repeat in eight focused replays. See the [test report and limitations](review/7a/README.md).
 - Next creative step is M8, reviewing the existing dinosaurs. Keep the native 7A checks, M6 sofa-distance review, earlier device checks and final one-hour soak open. Review the overall pace and watch for distracting repetition in the glints and ferns.
+
+### M8A · Iguanodon study ready for review
+
+- Built a separate [editable scene](art/animals/iguanodon-8a.blend) with a deeper skull, pale cheek, shaped lids, angled nostril and two curved beak plates. The supplied three-quarter artwork leaves the side profile open to interpretation. See the [comparison](review/8a/iguanodon.png), [motion detail](review/8a/comparison.mp4) and [full clearing](review/8a/clearing.mp4).
+- Used Blender with `-P tools/iguanodon_8a.py -- bake`, followed by `python3 tools/review_8a.py` in the preview environment. The [README](README.md#iguanodon-study-8a) includes the commands. Reopened the saved model and verified all 60 key times. Foot contacts matched the original 60 poses. Both clips decoded to 360 frames at 30 fps. All changes in the uncompressed clearing comparison stayed within the front sprite region.
+- The original model, supplied artwork and 0.7 ZIP retained their checksums. This is a desktop art review. No release package changed. Next, review the beak silhouette, eye and cheek at playback size before continuing with the other four.
+
+### M8A · Parasaurolophus study ready for review
+
+- After Mike approved the Iguanodon, rebuilt the Parasaurolophus crest, bill, cheek, eyelids and nostril in a [separate Blender scene](art/animals/parasaurolophus-8a.blend). The profile interprets the supplied three-quarter view. See the [comparison board](review/8a/parasaurolophus.png), [motion detail](review/8a/parasaurolophus-comparison.mp4) and [meadow playback](review/8a/meadow.mp4).
+- Ran Blender with `-P tools/parasaurolophus_8a.py -- bake` and the preview Python with `tools/review_8a.py --parasaurolophus`. See [reproduction steps](README.md#parasaurolophus-study-8a). Reopened all 60 shape keys, checked their timeline positions and matched all foot contacts to the original. Both animals used all 60 poses during the 360-frame clip. The crest crosses the old sprite cut, so the study repacks both affected regions on the existing eight-pixel grid.
+- The 0.7 ZIP, original model, reference and approved Iguanodon outputs retained their checksums. The study remains separate from the Roku build until integration. Next, review the meadow silhouettes and move to Ankylosaurus.
